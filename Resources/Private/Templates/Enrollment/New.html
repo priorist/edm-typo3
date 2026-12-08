@@ -1,10 +1,11 @@
+{namespace edm=Priorist\EdmTypo3\ViewHelpers}
 <f:layout name="Default" />
 
 <f:section name="content">
   <div id="edm-registration-form"></div>
   <script type="text/javascript">
     var __authToken = "<f:format.raw>{accessToken}</f:format.raw>";
-    var __event = <f:format.htmlentitiesDecode><f:format.json>{event}</f:format.json></f:format.htmlentitiesDecode>;
+    var __event = <f:format.htmlentitiesDecode><f:format.json>{event -> edm:formEvent()}</f:format.json></f:format.htmlentitiesDecode>;
   </script>
   <script
     src="<f:format.raw>{f:uri.resource(path:'EXT:edm-typo3/Resources/Public/js/edm-registration-form.{settings.versions.form}.js')}</f:format.raw>"

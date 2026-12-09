@@ -76,6 +76,7 @@ plugin.tx_edmtypo3 {
         customConditions {
             eventTypes {
                 showAllEvents = {$plugin.tx_edmtypo3.customConditions.eventTypes.showAllEvents}
+                hideAfterRegistrationDeadline = {$plugin.tx_edmtypo3.customConditions.eventTypes.hideAfterRegistrationDeadline}
             }
 
             context {

@@ -109,6 +109,16 @@ class EventController extends AbstractController
 				}
 
 				$sanitizedEvents = $this->sanitizeEvents($events);
+
+				// Hide events of specific event types whose registration deadline has passed
+				$hideAfterDeadline = GeneralUtility::trimExplode(',', $this->settings['customConditions']['eventTypes']['hideAfterRegistrationDeadline'] ?? '', true);
+				$today = date('Y-m-d');
+				$sanitizedEvents = array_values(array_filter($sanitizedEvents, fn($event) =>
+					!in_array(strval($event['event_base']['event_type']), $hideAfterDeadline)
+					|| empty($event['registration_deadline'])
+					|| substr($event['registration_deadline'], 0, 10) >= $today
+				));
+
 				$groupedEvents = $this->getEventsGroupedByEventBase($sanitizedEvents);
 				$categoryTree = $this->createCategoryTreeByEvents($groupedEvents);
 
